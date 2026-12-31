@@ -8,6 +8,24 @@ It works alongside the [contractor website demo](https://github.com/BeanieBackup
 
 **Summit Home Services and all included customers are fictional.** Sample data uses fictional 555 phone numbers and reserved example email domains.
 
+## Public click-through demo
+
+**[Open the public demo](https://beaniebackup.github.io/contractor-missed-call-reviews-demo/)** — no login, no server, and no real calls, texts, or emails.
+
+The public demo is a static GitHub Pages copy of the same dashboard, message logic, and rating pages. It runs entirely in the visitor's browser, stores changes in `localStorage`, and starts with the fictional Summit Home Services sample data. **Reset demo** restores that starting point.
+
+A prospect can:
+
+1. Open the phone simulator and click **Miss a call** to see the automatic text-back.
+2. Reply as the customer, then open the owner's conversation and reply from the dashboard.
+3. Mark the job complete and see the simulated review request.
+4. Rate the job. **4–5 stars** opens a clearly labeled placeholder review page inside the demo, not a real Google business. **1–3 stars** captures private feedback.
+5. View dashboard stats, including missed calls recovered and estimated revenue saved.
+
+Every page is labeled **Demo — fictional business, no real calls or texts**, includes `noindex,nofollow`, and is covered by `robots.txt` disallowing search engines. The real owner dashboard remains password-protected; this public copy needs no password and does not display one.
+
+Build the static demo locally with `npm run build`. The rebuildable output is `dist/`. Set `BASE_PATH` to the site's path when hosting under a subpath; GitHub Actions supplies it automatically. Without `BASE_PATH`, links are relative so the output can be served from any directory.
+
 ![Desktop dashboard](screenshots-preview/desktop.png)
 
 <details>
