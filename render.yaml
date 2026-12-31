@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: contractor-missed-call-reviews
+    runtime: node
+    plan: free
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: 22.13.0
+      - key: PORT
+        value: 3001
+      - key: APP_MODE
+        value: demo
+      - key: SEED_DEMO_DATA
+        value: "true"
+      - key: DEMO_TIME
+        value: open
+      - key: TRUST_PROXY
+        value: "true"
+      - key: DASHBOARD_USER
+        value: owner
+      - key: DASHBOARD_PASSWORD
+        generateValue: true

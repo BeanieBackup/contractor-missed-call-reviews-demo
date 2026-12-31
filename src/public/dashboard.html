@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Calls &amp; Reviews — {{company}}</title>
+<link rel="icon" href="/assets/icon.svg">
+<link rel="stylesheet" href="/theme.css"><link rel="stylesheet" href="/assets/styles.css">
+<link rel="stylesheet" href="/assets/app.css">
+<script src="/assets/dashboard.js" defer></script>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+<a class="brand" href="#overview" aria-label="{{company}} overview"><img src="/assets/icon.svg" alt="" width="42" height="42"><div><strong>{{shortName}}</strong><small>{{wordmark}}</small></div></a>
+<nav aria-label="Main navigation">
+<a class="nav-item" href="#overview" data-nav="overview"><span>▦</span>Overview</a>
+<a class="nav-item" href="#conversations" data-nav="conversations"><span>✉</span>Conversations <b class="nav-count" id="nav-count" hidden></b></a>
+<a class="nav-item" href="#reviews" data-nav="reviews"><span>★</span>Jobs &amp; reviews</a>
+<a class="nav-item" href="#activity" data-nav="activity"><span>◷</span>Message activity</a>
+<a class="nav-item" href="#simulator" data-nav="simulator" id="sim-nav" hidden><span>▷</span>Demo simulator</a>
+<a class="nav-item" href="#settings" data-nav="settings"><span>⚙</span>Settings</a>
+</nav>
+<div class="sidebar-bottom">
+<div class="live-indicator"><i></i><span id="side-mode">Connecting…</span></div>
+<p>Missed-call text-back and review requests for {{company}}.</p>
+<button class="logout" data-action="logout">Sign out</button>
+</div>
+</aside>
+<main class="main">
+<div class="mode-banner" id="mode-banner" hidden></div>
+<div class="topbar"><div class="crumb">{{company}}</div><div class="top-actions"><span id="updated"></span><button class="btn outline small mobile-only" data-action="logout">Sign out</button></div></div>
+<div class="content">
+<div id="failure"></div>
+<section id="view" aria-live="off"><p class="muted">Loading dashboard…</p></section>
+<footer>{{company}} · Calls &amp; Reviews</footer>
+</div>
+</main>
+</div>
+<dialog id="job-dialog" aria-labelledby="dialog-title"><div id="dialog-content"></div></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
