@@ -180,6 +180,7 @@ export async function buildStatic({ outDir = path.join(ROOT, "dist"), basePath =
     ];
     const bar = '<div class="sd-header" id="sd-header"><div class="sd-banner" role="note"><strong>Demo — fictional business, no real calls or texts</strong></div>' +
       '<nav class="sd-nav" aria-label="Demo navigation">' +
+      '<a class="sd-brand" href="' + link("") + '" aria-label="' + company + ' demo tour"><img src="' + link("assets/icon.svg") + '" alt="" width="30" height="30"><span>' + esc(brand.company.shortName) + '<small>' + esc(brand.company.wordmark) + '</small></span></a>' +
       nav.map(([key, p, label]) => '<a href="' + link(p) + '"' + (key === page ? ' aria-current="page"' : "") + ">" + label + "</a>").join("") +
       '<button type="button" id="sd-reset">Reset demo</button></nav></div>';
     out = out.replace(/<body([^>]*)>/, (_, attrs) => '<body' + attrs + ' data-page="' + page + '" data-root="' + root + '">' + bar);
@@ -191,7 +192,7 @@ export async function buildStatic({ outDir = path.join(ROOT, "dist"), basePath =
   function custom(title, content, cls = "") {
     return '<!doctype html><html lang="en"><head><meta charset="utf-8">' +
       '<meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(title) + " — " + company + "</title>" +
-      '<link rel="icon" href="/assets/icon.svg"><link rel="stylesheet" href="/theme.css">' +
+      '<link rel="icon" href="/assets/icon.svg" type="image/svg+xml"><link rel="icon" href="/assets/brand/favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png"><link rel="stylesheet" href="/theme.css">' +
       '<link rel="stylesheet" href="/assets/styles.css"><link rel="stylesheet" href="/assets/app.css"></head>' +
       '<body class="' + cls + '">' + content + "</body></html>";
   }
@@ -315,6 +316,12 @@ export async function buildStatic({ outDir = path.join(ROOT, "dist"), basePath =
   write("assets/demo.js", bundle(runtime));
   write("theme.css", theme);
   write("assets/sample.csv", csv);
+  const brandDir = path.join(ROOT, "src/public/brand");
+  if (fs.existsSync(brandDir)) {
+    for (const name of fs.readdirSync(brandDir)) {
+      write("assets/brand/" + name, fs.readFileSync(path.join(brandDir, name)));
+    }
+  }
   for (const name of ["styles.css", "app.css", "icon.svg", "fonts/dm-sans.woff", "fonts/dm-serif.woff", "fonts/LICENSE.txt"]) {
     let data = fs.readFileSync(path.join(ROOT, "src/public", name));
     if (name.endsWith(".css")) data = data.toString("utf8").replaceAll('url("/assets/fonts/', 'url("fonts/');

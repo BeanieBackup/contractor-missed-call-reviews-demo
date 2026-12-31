@@ -99,7 +99,7 @@ export async function createApp(settings, options = {}) {
   const files = new Map();
   const types = {
     ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8",
-    ".js": "text/javascript; charset=utf-8", ".woff": "font/woff", ".svg": "image/svg+xml",
+    ".js": "text/javascript; charset=utf-8", ".woff": "font/woff", ".svg": "image/svg+xml", ".png": "image/png",
   };
   function loadFile(name) {
     if (!files.has(name)) files.set(name, fs.readFileSync(path.join(ROOT, "src", "public", name)));
@@ -127,7 +127,7 @@ export async function createApp(settings, options = {}) {
     return '<!doctype html><html lang="en"><head><meta charset="utf-8">' +
       '<meta name="viewport" content="width=device-width,initial-scale=1">' +
       '<meta name="robots" content="noindex,nofollow"><title>' + esc(title) + " — " + esc(c.name) + '</title>' +
-      '<link rel="icon" href="/assets/icon.svg"><link rel="stylesheet" href="/theme.css">' +
+      '<link rel="icon" href="/assets/icon.svg" type="image/svg+xml"><link rel="icon" href="/assets/brand/favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png"><link rel="stylesheet" href="/theme.css">' +
       '<link rel="stylesheet" href="/assets/styles.css"><link rel="stylesheet" href="/assets/app.css"></head>' +
       '<body class="review-body"><header class="review-top"><div class="review-brand">' +
       '<img src="/assets/icon.svg" alt="" width="40" height="40"><span>' + esc(c.name) + "</span></div></header>" +
@@ -335,6 +335,9 @@ export async function createApp(settings, options = {}) {
         "/assets/app.css": "app.css",
         "/assets/login.js": "login.js",
         "/assets/icon.svg": "icon.svg",
+        "/assets/brand/favicon-32.png": "brand/favicon-32.png",
+        "/assets/brand/apple-touch-icon.png": "brand/apple-touch-icon.png",
+        "/assets/brand/og-image.png": "brand/og-image.png",
         "/assets/fonts/dm-sans.woff": "fonts/dm-sans.woff",
         "/assets/fonts/dm-serif.woff": "fonts/dm-serif.woff",
       };

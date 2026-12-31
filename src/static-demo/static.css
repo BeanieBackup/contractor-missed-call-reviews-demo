@@ -126,3 +126,13 @@ body[data-page=dashboard] .main{max-width:100%}
  .review-top{padding:12px 16px}
 }
 .sd-banner{position:sticky;top:0;z-index:31}
+/* Brand refresh: keep the Summit logo visible on the mobile demo dashboard */
+@media(max-width:760px){
+ body[data-page=dashboard] .sidebar .brand{display:flex;padding:2px 4px 10px}
+}
+.sd-nav{position:relative}
+.sd-brand{display:inline-flex;align-items:center;gap:9px;margin-right:auto;color:#fff;text-decoration:none;font-weight:600;padding:2px 4px}
+.sd-brand img{width:30px;height:30px;border-radius:8px;box-shadow:0 0 0 1px #ffffff2e}
+.sd-brand span{font-family:"DM Serif",Georgia,serif;font-size:19px;font-weight:400;letter-spacing:-.01em}
+.sd-brand small{display:block;font-family:"DM Sans",sans-serif;font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:#f0b35a;margin-top:1px}
+@media(max-width:760px){.sd-brand{grid-column:1/-1;justify-content:center;margin:0 0 2px}}

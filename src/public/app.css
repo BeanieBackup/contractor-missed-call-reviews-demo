@@ -156,3 +156,51 @@ dialog{padding:20px 16px}
 .chat-head .customer small{display:none}
 .chat-head .customer>div{min-width:0}
 }
+
+/* ============================================================
+   Summit Home Services — premium brand refresh
+   ============================================================ */
+:root{--gold:#f0b35a;--shadow-card:0 1px 2px #0b29250d,0 8px 24px #0b29250f;--shadow-float:0 10px 30px #061c1926,0 30px 70px #061c192e}
+body{background:#f7f5ef}
+.brand{gap:12px}
+.brand img,.brand .brand-logo,.brand-logo{width:42px;height:42px;flex:none;border-radius:11px;box-shadow:0 0 0 1px #ffffff2e,0 6px 14px #0000002e}
+.brand strong{letter-spacing:-.015em}
+.brand small{letter-spacing:.2em;font-size:10px;opacity:.85}
+.sidebar{background:linear-gradient(180deg,#123f38 0%,#0c2c28 60%,#092320 100%)}
+.sidebar .brand small{color:var(--gold);opacity:1}
+.nav-item{border-radius:10px;transition:background .15s}
+.nav-item.active{background:#ffffff1a;box-shadow:inset 3px 0 0 var(--gold)}
+.panel,.stat,.card{box-shadow:var(--shadow-card)}
+.panel,.stat{border-color:#e6e2d6}
+.stat{border-radius:16px;position:relative;overflow:hidden}
+.stat.featured{background:linear-gradient(150deg,#17493f,#0c2c28)}
+.stat-value{letter-spacing:-.03em}
+.btn{border-radius:9px}
+.btn.primary{background:linear-gradient(180deg,#c5561f,#ad4517);box-shadow:0 1px 0 #ffffff30 inset,0 6px 16px #b94d1d33}
+h1{letter-spacing:-.025em}
+table thead th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+tbody tr{transition:background .12s}
+.empty{border:1px dashed #d6d2c4;border-radius:14px;background:#fbfaf6}
+.mode-banner{background:#f6e7c4}
+
+.sidebar .brand>img{border-radius:11px;box-shadow:0 0 0 1px #ffffff2e,0 6px 14px #0000002e}
+.review-brand img{border-radius:10px;box-shadow:0 4px 12px #0b29252e}
+.review-top{border-bottom:1px solid #e6e2d6;background:#fffdf9}
+.review-card{border-radius:20px;box-shadow:var(--shadow-float)}
+.sd-hero-card{border-radius:20px;box-shadow:var(--shadow-float)}
+.sd-phone,.sd-device{box-shadow:var(--shadow-float)}
+.sd-nav{background:#092320}
+.sd-banner{background:#f6e7c4}
+@media(max-width:760px){
+  .sidebar{display:block;padding:12px 12px 10px}
+  .sidebar .brand{padding:0 4px 10px}
+  .sidebar nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:4px;padding:0;overflow:visible}
+  .sidebar .nav-item{justify-content:center;text-align:center;white-space:normal;padding:9px 6px;font-size:12.5px;line-height:1.25;background:#ffffff0f;border:1px solid #ffffff14;border-radius:10px;min-height:40px}
+  .sidebar .nav-item.active{background:#ffffff24;box-shadow:inset 0 -3px 0 var(--gold)}
+  .sidebar .nav-item>span{display:none}
+  .sidebar .nav-count{margin-left:4px}
+}
+@media(max-width:359px){
+  .sidebar nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
